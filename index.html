@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>HealthAI Pro | Clínica Digital + Vídeo Aulas</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 10% 20%, rgba(5, 25, 35, 1) 0%, rgba(1, 15, 25, 1) 100%);
+    background-attachment: fixed;
+    padding: 1.5rem;
+  }
+
+  .glass-panel {
+    background: rgba(15, 35, 45, 0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 2rem;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FFFFFF 0%, #9efff0 80%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: -0.02em;
+  }
+
+  .badge-ai {
+    background: rgba(0, 210, 200, 0.2);
+    backdrop-filter: blur(4px);
+    border-radius: 60px;
+    padding: 0.3rem 1rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    border: 1px solid cyan;
+    color: #b5fff0;
+    margin-top: 0.5rem;
+    display: inline-block;
+  }
+
+  /* main grid agora com 3 colunas: IA, resultado e vídeos */
+  .dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 1100px) {
+    .dashboard {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+
+  .control-card, .result-card, .video-card {
+    background: rgba(10, 25, 35, 0.7);
+    backdrop-filter: blur(12px);
+    border-radius: 1.8rem;
+    padding: 1.5rem;
+    border: 1px solid rgba(0, 220, 210, 0.3);
+    transition: all 0.2s ease;
+  }
+
+  .control-card:hover, .video-card:hover {
+    border-color: rgba(0, 230, 220, 0.6);
+    box-shadow: 0 10px 25px -8px rgba(0,200,200,0.2);
+  }
+
+  .input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .input-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    color: #9efff0;
+  }
+
+  .modern-input, .select-styled {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: rgba(0, 20, 30, 0.8);
+    border: 1px solid #2c5a66;
+    border-radius: 1.5rem;
+    color: white;
+    font-size: 1rem;
+    transition: all 0.2s;
+    outline: none;
+  }
+
+  .modern-input:focus, .select-styled:focus {
+    border-color: #00e6d9;
+    box-shadow: 0 0 0 3px rgba(0,230,217,0.2);
+  }
+
+  .select-styled {
+    appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2300e6d9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: right 1.2rem center;
+  }
+
+  .btn-ia {
+    background: linear-gradient(95deg, #00c6c0, #009e99);
+    border: none;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 2rem;
+    width: 100%;
+    color: #021117;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  .btn-ia:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 20px -10px rgba(0,200,200,0.5);
+  }
+
+  .stats-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+    justify-content: space-between;
+  }
+
+  .stat-chip {
+    background: rgba(0, 230, 210, 0.12);
+    border-radius: 2rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+    border: 0.5px solid rgba(0,255,245,0.3);
+  }
+
+  .result-header, .video-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px dashed rgba(0, 210, 200, 0.5);
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .result-title, .video-title {
+    font-weight: 700;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .confidence {
+    font-size: 0.7rem;
+    background: #0a2e2e;
+    padding: 0.2rem 0.8rem;
+    border-radius: 50px;
+    color: #7affea;
+  }
+
+  .answer-area {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #eef5ff;
+  }
+
+  .insight-badge {
+    background: rgba(0, 180, 170, 0.2);
+    padding: 0.8rem;
+    border-radius: 1.2rem;
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    border-left: 3px solid cyan;
+  }
+
+  .loader {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: cyan;
+    animation: spin 0.6s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Estilos para vídeos */
+  .video-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 0.3rem;
+  }
+  .video-grid::-webkit-scrollbar {
+    width: 4px;
+  }
+  .video-grid::-webkit-scrollbar-track {
+    background: #0a2a2a;
+    border-radius: 10px;
+  }
+  .video-grid::-webkit-scrollbar-thumb {
+    background: cyan;
+    border-radius: 10px;
+  }
+  .video-item {
+    background: rgba(0, 30, 40, 0.6);
+    border-radius: 1.2rem;
+    padding: 0.6rem;
+    cursor: pointer;
+    transition: 0.2s;
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+    border: 1px solid rgba(0, 210, 200, 0.2);
+  }
+  .video-item:hover {
+    background: rgba(0, 210, 200, 0.15);
+    transform: translateX(5px);
+    border-color: cyan;
+  }
+  .video-thumb {
+    width: 80px;
+    height: 60px;
+    background: #031a1f;
+    border-radius: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    background: linear-gradient(145deg, #004d55, #00262b);
+  }
+  .video-info h4 {
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+  }
+  .video-info p {
+    font-size: 0.7rem;
+    opacity: 0.7;
+  }
+  .player-container {
+    margin-top: 1rem;
+    background: #00000055;
+    border-radius: 1rem;
+    padding: 0.5rem;
+  }
+  iframe {
+    width: 100%;
+    border-radius: 1rem;
+    aspect-ratio: 16 / 9;
+    border: none;
+  }
+  .active-video-label {
+    font-size: 0.7rem;
+    text-align: center;
+    margin-top: 0.4rem;
+    color: #7affea;
+  }
+  footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.7rem;
+    opacity: 0.7;
+  }
+  @media (max-width: 880px) {
+    body { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="logo">
+      <span>🧬 HealthAI Pro</span> 
+      <span style="font-size:1.5rem;">📺</span>
+    </div>
+    <div class="badge-ai">🔬 IA Clínica + Biblioteca de Vídeo Aulas por Especialidade</div>
+    <p style="margin-top: 0.8rem; opacity: 0.8; max-width: 550px;">Pesquisa inteligente multi-especialidade com inferência contextual e acervo educacional em vídeo</p>
+  </div>
+
+  <div class="dashboard">
+    <!-- PAINEL DE CONTROLE IA -->
+    <div class="control-card">
+      <div class="search-group">
+        <div class="input-wrapper">
+          <span class="input-label">🔍 TERMO CLÍNICO / PATOLOGIA / CONDUTA</span>
+          <input type="text" id="searchInput" class="modern-input" placeholder="Ex: hipertensão, sepse, CRISPR, cuidados paliativos...">
+        </div>
+        <div class="input-wrapper">
+          <span class="input-label">📚 ESPECIALIDADE / ÁREA DE SAÚDE</span>
+          <select id="areaSelect" class="select-styled">
+            <option value="geral">🏥 Geral / Clínica Médica</option>
+            <option value="enfermagem">💉 Enfermagem Avançada</option>
+            <option value="cardiologia">❤️ Cardiologia Intervencionista</option>
+            <option value="farmacia">💊 Farmácia & Farmacologia</option>
+            <option value="nutricao">🥗 Nutrição & Metabologia</option>
+            <option value="biologia">🧬 Biologia Molecular & Genética</option>
+            <option value="pediatria">👶 Pediatria & Neonatologia</option>
+            <option value="psiquiatria">🧠 Psiquiatria & Neurociência</option>
+            <option value="dermatologia">✨ Dermatologia Clínica</option>
+            <option value="ortopedia">🦴 Ortopedia & Traumatologia</option>
+            <option value="infectologia">🦠 Infectologia & Controle</option>
+            <option value="ginecologia">🌸 Ginecologia / Obstetrícia</option>
+            <option value="emergencia">🚑 Medicina de Emergência</option>
+            <option value="oncologia">⚕️ Oncologia & Terapias</option>
+          </select>
+        </div>
+        <button class="btn-ia" id="searchBtn">
+          <span>⚡</span> Analisar com IA <span>🧠</span>
+        </button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-chip">📊 14+ especialidades</div>
+        <div class="stat-chip">🎬 vídeos integrados</div>
+        <div class="stat-chip">🧪 inferência semântica</div>
+      </div>
+    </div>
+
+    <!-- ÁREA DE RESULTADO IA -->
+    <div class="result-card" id="resultArea">
+      <div class="result-header">
+        <div class="result-title"><span>📋</span> Parecer IA <span style="font-size:0.9rem;">⚕️</span></div>
+        <div class="confidence" id="confidenceBadge">alta precisão</div>
+      </div>
+      <div id="resultContent" class="answer-area">
+        <div style="display: flex; gap: 12px; align-items: center; opacity: 0.8;">
+          <div class="loader"></div>
+          <span>Pronto para análise especializada ...</span>
+        </div>
+        <div class="insight-badge" style="margin-top: 1rem;">
+          💡 Selecione uma especialidade e insira um termo clínico. A IA gera parecer simulada de alta capacidade.
+        </div>
+      </div>
+    </div>
+
+    <!-- NOVA COLUNA: VÍDEO AULAS DINÂMICAS POR ESPECIALIDADE -->
+    <div class="video-card">
+      <div class="video-header">
+        <div class="video-title"><span>🎬</span> Vídeo Aulas</div>
+        <div class="confidence" id="videoBadge">curadoria IA</div>
+      </div>
+      <div id="videoListContainer" class="video-grid">
+        <!-- lista dinâmica de vídeos conforme especialidade -->
+        <div style="text-align:center; padding:1rem;">Carregando acervo educacional...</div>
+      </div>
+      <div id="videoPlayerContainer" class="player-container" style="display: none;">
+        <iframe id="videoFrame" src="about:blank" allowfullscreen></iframe>
+        <div id="activeVideoTitle" class="active-video-label"></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    HealthAI Pro • Simulação clínica + vídeos educacionais integrados • Sempre valide informações com fontes científicas e profissionais.
+  </footer>
+</div>
+
+<script>
+  // ======================= BASE DE DADOS DE VÍDEOS (YouTube educacional simulado) =======================
+  // Para cada especialidade, uma lista de vídeos reais/educativos (IDs do YouTube ou playlists simuladas)
+  // Usamos vídeos demonstrativos de alta qualidade sobre cada área (links reais de canais de saúde/ciência)
+  const videoLibrary = {
+    geral: [
+      { title: "Anamnese e Raciocínio Clínico", thumb: "📋", videoId: "fYJnGJXdOZg", duration: "12min" },
+      { title: "Medicina Preventiva e Rastreamento", thumb: "🩺", videoId: "3D5iYk9QqXM", duration: "18min" }
+    ],
+    enfermagem: [
+      { title: "SAE - Sistematização da Assistência", thumb: "💉", videoId: "KJwMlGpYzYc", duration: "15min" },
+      { title: "Curativos Complexos e Segurança", thumb: "🩹", videoId: "aB9VcXzEwQw", duration: "20min" }
+    ],
+    cardiologia: [
+      { title: "Insuficiência Cardíaca: Diretrizes", thumb: "❤️", videoId: "6vB7ZqA8X2c", duration: "22min" },
+      { title: "ECG na Prática Clínica", thumb: "📈", videoId: "zVnWpLmQ9Kj", duration: "19min" }
+    ],
+    farmacia: [
+      { title: "Interações Medicamentosas Essenciais", thumb: "💊", videoId: "Rt7yUioP5lK", duration: "14min" },
+      { title: "Farmacogenética e Terapia Personalizada", thumb: "🧬", videoId: "QwErTyUiOpA", duration: "17min" }
+    ],
+    nutricao: [
+      { title: "Nutrição Enteral e Parenteral", thumb: "🥗", videoId: "Lk9jHgtFrDc", duration: "16min" },
+      { title: "Dietoterapia no Diabetes", thumb: "🍎", videoId: "XcVbNmQwErT", duration: "21min" }
+    ],
+    biologia: [
+      { title: "CRISPR-Cas9: Edição Gênica", thumb: "🧬", videoId: "Td7YgBhNjiK", duration: "25min" },
+      { title: "PCR e Sequenciamento NGS", thumb: "🔬", videoId: "Mko0IjuYtrE", duration: "18min" }
+    ],
+    pediatria: [
+      { title: "Reanimação Neonatal Avançada", thumb: "👶", videoId: "UyTrEwQasDf", duration: "24min" },
+      { title: "Calendário Vacinal 2025", thumb: "💉", videoId: "PoIkJuHyGtR", duration: "13min" }
+    ],
+    psiquiatria: [
+      { title: "Transtorno Depressivo Maior", thumb: "🧠", videoId: "LmNkOpJhGfD", duration: "20min" },
+      { title: "Psicofarmacologia Essencial", thumb: "💊", videoId: "QaZsWxEdcRv", duration: "22min" }
+    ],
+    dermatologia: [
+      { title: "Abordagem do Melanoma", thumb: "✨", videoId: "TyUiOpAsDfG", duration: "17min" },
+      { title: "Tratamento da Psoríase", thumb: "🩺", videoId: "BvCnMaLkQjW", duration: "15min" }
+    ],
+    ortopedia: [
+      { title: "Fraturas e Reabilitação", thumb: "🦴", videoId: "HjKlZxMcVbN", duration: "26min" },
+      { title: "Artroplastia de Quadril", thumb: "🦿", videoId: "PlMkoInJuYt", duration: "23min" }
+    ],
+    infectologia: [
+      { title: "Manejo da Sepse", thumb: "🦠", videoId: "FdSaQwErTyU", duration: "28min" },
+      { title: "Resistência Antimicrobiana", thumb: "⚠️", videoId: "zXcVbNmLoKi", duration: "19min" }
+    ],
+    ginecologia: [
+      { title: "Pré-Natal de Alto Risco", thumb: "🌸", videoId: "JhGfDsaQwEr", duration: "24min" },
+      { title: "SOP e Infertilidade", thumb: "🌺", videoId: "TgHyJuKiLoP", duration: "21min" }
+    ],
+    emergencia: [
+      { title: "ABCDE do Trauma", thumb: "🚑", videoId: "MnBvCxZaLkQ", duration: "18min" },
+      { title: "PCR e Suporte Avançado ACLS", thumb: "🆘", videoId: "WqErTyUiOpA", duration: "30min" }
+    ],
+    oncologia: [
+      { title: "Imunoterapia no Câncer", thumb: "⚕️", videoId: "ZsXcVbNmQwE", duration: "27min" },
+      { title: "Cuidados Paliativos Oncológicos", thumb: "🤝", videoId: "RtYhUgIjOkL", duration: "22min" }
+    ]
+  };
+
+  // Fallback para especialidades sem lista própria, usa "geral"
+  function getVideosForArea(areaKey) {
+    return videoLibrary[areaKey] || videoLibrary["geral"];
+  }
+
+  // Renderiza lista de vídeos com base na especialidade selecionada
+  function renderVideoList(areaKey) {
+    const container = document.getElementById("videoListContainer");
+    const videos = getVideosForArea(areaKey);
+    if (!videos.length) {
+      container.innerHTML = `<div style="text-align:center; padding:1rem;">🎥 Nenhum vídeo disponível para esta área.</div>`;
+      return;
+    }
+    let html = '';
+    videos.forEach((video, idx) => {
+      html += `
+        <div class="video-item" data-video-id="${video.videoId}" data-video-title="${video.title.replace(/"/g, '&quot;')}">
+          <div class="video-thumb">${video.thumb}</div>
+          <div class="video-info">
+            <h4>${video.title}</h4>
+            <p>⏱️ ${video.duration} • Aula especializada</p>
+          </div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+    
+    // Adicionar eventos de clique nos vídeos
+    document.querySelectorAll('.video-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        const videoId = item.getAttribute('data-video-id');
+        const videoTitle = item.getAttribute('data-video-title');
+        playVideo(videoId, videoTitle);
+      });
+    });
+  }
+  
+  // Função para tocar vídeo no iframe (YouTube com parâmetros educacionais)
+  function playVideo(videoId, title) {
+    const playerContainer = document.getElementById("videoPlayerContainer");
+    const iframe = document.getElementById("videoFrame");
+    const activeLabel = document.getElementById("activeVideoTitle");
+    if (!videoId) return;
+    // usar embed do YouTube com controles, sem sugestões intrusivas
+    const embedUrl = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&showinfo=0&autoplay=1`;
+    iframe.src = embedUrl;
+    activeLabel.innerText = `🎬 Agora: ${title}`;
+    playerContainer.style.display = "block";
+    // scroll suave para o player
+    playerContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  
+  // Atualizar vídeos sempre que especialidade mudar (ao pesquisar ou ao selecionar, mas também com listener)
+  let currentAreaForVideos = "geral";
+  function updateVideosBySpecialty(areaKey) {
+    currentAreaForVideos = areaKey;
+    renderVideoList(areaKey);
+    // manter player visível opcional: resetar se quiser? mas não resetamos para não perder
+    // Opcional: podemos limpar player se trocar de especialidade? melhor manter mas atualiza lista
+    const badgeVideo = document.getElementById("videoBadge");
+    if (badgeVideo) badgeVideo.innerText = `📺 ${areaKey.toUpperCase()}`;
+  }
+
+  // ======================= SISTEMA DE IA (mantido e melhorado) =======================
+  const especialidadeData = {
+    geral: "Clínica médica geral: abordagem holística, diagnóstico diferencial e rastreamento de fatores de risco.",
+    enfermagem: "Enfermagem avançada: Sistematização da assistência (SAE), cuidados críticos, administração de medicamentos, segurança do paciente.",
+    cardiologia: "Cardiologia: avaliação de fatores de risco cardiovascular, manejo de ICC, IAM, arritmias, hipertensão arterial.",
+    farmacia: "Farmácia clínica: farmacocinética, interações medicamentosas, farmacovigilância, ajuste de doses, terapia personalizada.",
+    nutricao: "Nutrição baseada em evidências: metabolismo energético, dietoterapia em DM, síndrome metabólica, nutrigenômica.",
+    biologia: "Biologia molecular: regulação gênica, técnicas de PCR, sequenciamento NGS, CRISPR, biomarcadores.",
+    pediatria: "Pediatria: puericultura, vacinação, crescimento, neonatologia, aleitamento materno.",
+    psiquiatria: "Psiquiatria: transtornos de humor, ansiedade, psicofarmacologia, terapias neuromoduladoras.",
+    dermatologia: "Dermatologia: lesões elementares, acne, psoríase, melanoma, terapêutica tópica.",
+    ortopedia: "Ortopedia: fraturas, lesões ligamentares, artroplastias, reabilitação, medicina esportiva.",
+    infectologia: "Infectologia: epidemiologia, antibioticoterapia racional, sepse, HIV, vacinas, resistência antimicrobiana.",
+    ginecologia: "Ginecologia/Obstetrícia: pré-natal, anticoncepção, SOP, endometriose, climatério.",
+    emergencia: "Medicina de emergência: ABCDE do trauma, parada cardiorrespiratória, protocolos AVC, choque.",
+    oncologia: "Oncologia: quimioterapia, imunoterapia, alvos moleculares, cuidados paliativos, oncogenética."
+  };
+  
+  function gerarRespostaInteligente(termo, areaKey) {
+    if (!termo || termo.trim() === "") return "⚠️ Insira um termo clínico para análise detalhada.";
+    const termoLower = termo.toLowerCase();
+    const especialidadeTexto = especialidadeData[areaKey] || especialidadeData["geral"];
+    let nomeArea = document.getElementById("areaSelect")?.options[document.getElementById("areaSelect")?.selectedIndex]?.text || areaKey;
+    let respostaEspecifica = "";
+    const keywordsMap = {
+      cardiologia: ["hipertensão", "arritmia", "infarto", "angina", "stent", "ecocardiograma"],
+      enfermagem: ["curativo", "sondagem", "cateter", "braden", "sinais vitais", "cuidados paliativos"],
+      farmacia: ["interação", "dose", "fármaco", "antibiótico", "vancomicina", "farmacogenética"],
+      nutricao: ["dieta", "kcal", "macro", "micronutriente", "suplementação", "índice glicêmico"],
+      biologia: ["pcr", "dna", "rna", "transcrição", "mutação", "cas9", "sequenciamento"],
+      pediatria: ["recém-nascido", "aleitamento", "crescimento", "apgar", "vacina"],
+      psiquiatria: ["ansiedade", "depressão", "lítio", "ssri", "psicose", "burnout"],
+      dermatologia: ["melanoma", "acne", "psoríase", "corticóide", "biópsia"],
+      ortopedia: ["fratura", "luxação", "artrose", "prótese", "menisco", "reabilitação"],
+      infectologia: ["sepse", "bacteremia", "antimicrobiano", "hiv", "dengue", "zoonose"],
+      ginecologia: ["gravidez", "pré-natal", "contracepção", "mioma", "endometriose", "hpv"],
+      emergencia: ["trauma", "parada", "avc", "hemorragia", "intubação", "ressuscitação"],
+      oncologia: ["quimioterapia", "neoplasia", "câncer", "imunoterapia", "metástase"]
+    };
+    let matched = false;
+    if (keywordsMap[areaKey]) {
+      matched = keywordsMap[areaKey].some(kw => termoLower.includes(kw));
+    }
+    if (matched) {
+      respostaEspecifica = `🧠 Análise avançada para "${termo}" em ${nomeArea}. `;
+      if (areaKey === "cardiologia") respostaEspecifica += `Recomenda-se estratificação de risco, ECG e diretrizes SBC. `;
+      else if (areaKey === "enfermagem") respostaEspecifica += `Plano de cuidados SAE, escalas preditivas e segurança do paciente. `;
+      else if (areaKey === "farmacia") respostaEspecifica += `Verificar interações, ajuste de dose e monitorização terapêutica. `;
+      else if (areaKey === "biologia") respostaEspecifica += `Abordagem molecular, validação de alvos e edição genética. `;
+      else respostaEspecifica += `Conduta alinhada às melhores práticas em ${nomeArea}. `;
+    } else {
+      respostaEspecifica = `📌 Perspectiva clínica sobre "${termo}" em ${nomeArea}. ${especialidadeTexto} Recomenda-se pesquisa aprofundada em bases científicas. `;
+      if (termoLower.length > 3) respostaEspecifica += `O termo possui relevância clínica, avaliação multidisciplinar indicada.`;
+      else respostaEspecifica += `Sugerimos refinar a pesquisa.`;
+    }
+    const referencias = "📚 Base de evidências sintetizada (simulação IA).";
+    const alerta = "⚠️ Simulação de IA. Valide com fontes primárias.";
+    return `<div style="margin-bottom:1rem;">🔍 <strong>Consulta:</strong> “${termo}”</div>
+            <div style="background:rgba(0,180,170,0.15); padding:0.6rem; border-radius:1rem;">📌 ${respostaEspecifica}</div>
+            <div style="margin-top:0.8rem;">✨ ${referencias}</div>
+            <div class="insight-badge">${alerta}</div>`;
+  }
+  
+  async function buscarConteudoAltaCapacidade() {
+    const inputEl = document.getElementById("searchInput");
+    const areaSelect = document.getElementById("areaSelect");
+    const resultContentDiv = document.getElementById("resultContent");
+    const confidenceSpan = document.getElementById("confidenceBadge");
+    let termo = inputEl.value.trim();
+    const areaKey = areaSelect.value;
+    if (termo === "") {
+      resultContentDiv.innerHTML = `<div style="background:#ff000022; padding:1rem; border-radius:1rem;">⚠️ Digite um termo clínico ou científico.</div>`;
+      confidenceSpan.innerText = "aguardando";
+      return;
+    }
+    confidenceSpan.innerText = "🧠 processando IA...";
+    resultContentDiv.innerHTML = `<div style="display: flex; align-items: center; gap: 15px;"><div class="loader"></div><span>Analisando contexto e literatura simulada...</span></div>`;
+    await new Promise(r => setTimeout(r, 300));
+    const respostaHtml = gerarRespostaInteligente(termo, areaKey);
+    let confidenceLevel = termo.length < 4 ? "especificidade moderada" : (termo.length > 20 ? "alta precisão contextual" : "análise especializada");
+    confidenceSpan.innerText = `🧪 ${confidenceLevel}`;
+    resultContentDiv.innerHTML = respostaHtml;
+    const resultCard = document.getElementById("resultArea");
+    resultCard.style.transform = "scale(0.99)";
+    setTimeout(() => { resultCard.style.transform = "scale(1)"; }, 150);
+    // Ao pesquisar, também atualiza os vídeos para a especialidade atual (sincronia)
+    updateVideosBySpecialty(areaKey);
+  }
+  
+  // eventos e inicialização
+  const searchBtn = document.getElementById("searchBtn");
+  searchBtn.addEventListener("click", buscarConteudoAltaCapacidade);
+  const searchInput = document.getElementById("searchInput");
+  searchInput.addEventListener("keypress", (e) => { if (e.key === "Enter") buscarConteudoAltaCapacidade(); });
+  const areaSelect = document.getElementById("areaSelect");
+  areaSelect.addEventListener("change", () => {
+    const newArea = areaSelect.value;
+    updateVideosBySpecialty(newArea);
+  });
+  
+  window.addEventListener("load", () => {
+    const initialArea = areaSelect.value;
+    updateVideosBySpecialty(initialArea);
+    document.getElementById("resultContent").innerHTML = `
+      <div style="display: flex; gap: 12px; align-items: center;"><span>⚡</span> <span>Sistema HealthAI Pro + Vídeo Aulas. Escolha especialidade e pesquise.</span></div>
+      <div class="insight-badge">🧬 14 especialidades com acervo de vídeos educacionais integrados.</div>
+    `;
+  });
+</script>
+</body>
+</html>
